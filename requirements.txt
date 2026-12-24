@@ -1,0 +1,11 @@
+streamlit>=1.46,<2
+pandas>=2.2
+numpy>=1.26
+plotly>=5.22
+matplotlib>=3.8
+reportlab>=4.0
+pydantic>=2.7
+openpyxl>=3.1
+pillow>=10
+pypdfium2>=4.30
+groq>=0.30
