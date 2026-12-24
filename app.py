@@ -4,7 +4,7 @@ import streamlit as st
 from ankora import config
 from ui import common, marks_page, result_pages, setup_pages
 
-st.set_page_config(page_title=f"{config.APP} | {config.SCHOOL}", page_icon="📊", layout="centered")
+st.set_page_config(page_title=f"{config.APP} | {config.SCHOOL}", page_icon=str(config.LOGO) if config.LOGO.is_file() else "📊", layout="centered")
 config.load_env()
 common.init_state()
 common.header()
