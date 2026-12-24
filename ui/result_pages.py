@@ -125,7 +125,7 @@ def report() -> None:
     try:
         with st.spinner("Building PDF..."):
             pdf = pdf_report.build_pdf(p, stats, kind, remarks, common.bands(),
-                                       st.session_state.photo, st.session_state.logo)
+                                       st.session_state.photo)
     except Exception as exc:
         st.error(f"The PDF could not be created: {exc}")
     else:
