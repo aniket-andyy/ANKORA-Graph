@@ -1,4 +1,5 @@
 """Shared session state, theme and navigation."""
+import base64
 import os
 
 import streamlit as st
@@ -22,6 +23,11 @@ CSS = f"""
   transition:transform .15s, box-shadow .15s;}}
 .stButton button:hover, .stDownloadButton button:hover {{transform:translateY(-1px);
   box-shadow:0 4px 14px {config.ORANGE}55;}}
+.school-logo {{width:76px; height:76px; margin:0 auto 4px; display:block;}}
+.avatar {{width:110px; height:110px; border-radius:50%; object-fit:cover; display:block;
+  margin:0 auto 8px; border:3px solid {config.ORANGE};}}
+.center {{text-align:center; overflow-wrap:anywhere;}}
+.center a {{color:{config.ORANGE}; margin:0 8px;}}
 .footer {{text-align:center; opacity:.6; font-size:.75rem; margin-top:1.5rem;}}
 .stProgress div[role="progressbar"] div {{transition: width .8s ease;}}
 </style>
@@ -29,7 +35,7 @@ CSS = f"""
 
 
 def init_state() -> None:
-    defaults = {"project": Project(), "step": 0, "rev": 0, "photo": None, "logo": None,
+    defaults = {"project": Project(), "step": 0, "rev": 0, "photo": None,
                 "insights": None, "approved": None, "absent_zero": True, "grades_on": False,
                 "bands": [(90, "A1"), (80, "A2"), (70, "B1"), (60, "B2"), (50, "C1"), (40, "C2"),
                           (33, "D"), (0, "E")]}
@@ -70,9 +76,19 @@ def api_key() -> str | None:
     return os.environ.get("GROQ_API_KEY")
 
 
+def image_tag(path, css_class: str) -> str:
+    """Inline a local image. Returns '' if the file is missing, so the app still runs."""
+    if not path.is_file():
+        return ""
+    kind = "png" if path.suffix == ".png" else "jpeg"
+    data = base64.b64encode(path.read_bytes()).decode()
+    return f'<img class="{css_class}" alt="" src="data:image/{kind};base64,{data}">'
+
+
 def header() -> None:
     st.markdown(CSS, unsafe_allow_html=True)
-    st.markdown(f'<div class="brand"><b>{config.SCHOOL}</b><span>{config.APP}</span></div>',
+    st.markdown(f'<div class="brand">{image_tag(config.LOGO, "school-logo")}<b>{config.SCHOOL}</b>'
+                f'<span>{config.APP}</span></div>',
                 unsafe_allow_html=True)
     step = st.session_state.step
     st.progress((step + 1) / len(STEPS), text=f"Step {step + 1} of {len(STEPS)}: {STEPS[step]}")
