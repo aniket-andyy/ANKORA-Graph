@@ -63,6 +63,11 @@ class Student(BaseModel):
     session: str = ""
     school: str = config.SCHOOL
 
+    @field_validator("school", mode="before")
+    @classmethod
+    def only_this_school(cls, _):
+        return config.SCHOOL  # backups and imports cannot change the school
+
     def missing_fields(self) -> list[str]:
         labels = {"name": "Student Name", "roll": "Roll Number", "class_name": "Class",
                   "section": "Section", "session": "Academic Session", "school": "School Name"}
