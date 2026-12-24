@@ -13,8 +13,10 @@ from . import common
 
 def welcome() -> None:
     st.markdown(f'<div class="card" style="text-align:center"><h2>{config.APP}</h2>'
-                f"<p>{config.TAGLINE}</p><small>{config.CREDIT}</small></div>", unsafe_allow_html=True)
+                f"<p>{config.TAGLINE}</p></div>", unsafe_allow_html=True)
     st.button("Start Analysis", type="primary", on_click=common.go_to, args=(1,))
+    _school_card()
+    _developer_card()
     with st.expander("Restore a saved backup (JSON or Excel)"):
         file = st.file_uploader("Backup file", type=["json", "xlsx"], key=common.key("restore"))
         if file and st.button("Load backup"):
@@ -32,6 +34,21 @@ def welcome() -> None:
                 st.rerun()
 
 
+def _school_card() -> None:
+    st.markdown(f'<div class="card center"><h4>{config.SCHOOL}</h4>{config.ADDRESS}<br>'
+                f'<a href="https://{config.WEBSITE}" target="_blank">{config.WEBSITE}</a><br>'
+                f"{config.EMAIL}<br>{config.PHONE}</div>", unsafe_allow_html=True)
+
+
+def _developer_card() -> None:
+    d = config.DEVELOPER
+    photo = common.image_tag(config.DEVELOPER_PHOTO, "avatar")
+    st.markdown(f'<div class="card center">{photo}<h4>{d["name"]}</h4><b>{d["role"]}</b><br>'
+                f'{d["specialization"]}<br>{d["location"]}<br><i>{d["tagline"]}</i><br>'
+                f'<a href="{d["github"]}" target="_blank">GitHub</a>'
+                f'<a href="{d["linkedin"]}" target="_blank">LinkedIn</a></div>', unsafe_allow_html=True)
+
+
 def student() -> None:
     s = st.session_state.project.student
     st.subheader("Student details")
@@ -42,21 +59,21 @@ def student() -> None:
     s.section = right.text_input("Section *", s.section, key=common.key("section"), max_chars=10)
     s.session = st.text_input("Academic Session *", s.session, placeholder="2026-27",
                               key=common.key("session"), max_chars=15)
-    s.school = st.text_input("School Name *", s.school, key=common.key("school"), max_chars=80)
+    st.text_input("School Name", config.SCHOOL, disabled=True)
 
-    for label, slot in (("Student photo (optional)", "photo"), ("School logo (optional)", "logo")):
-        file = st.file_uploader(label, type=["png", "jpg", "jpeg"], key=common.key(slot))
-        if file:
-            try:
-                image = Image.open(BytesIO(file.getvalue()))
-                image.thumbnail((500, 500))
-                out = BytesIO()
-                image.convert("RGB").save(out, "JPEG")
-                st.session_state[slot] = out.getvalue()
-            except Exception:
-                st.error("That image could not be read.")
-        if st.session_state[slot]:
-            st.image(st.session_state[slot], width=90)
+    file = st.file_uploader("Student photo (optional)", type=["png", "jpg", "jpeg"],
+                            key=common.key("photo"))
+    if file:
+        try:
+            image = Image.open(BytesIO(file.getvalue()))
+            image.thumbnail((500, 500))
+            out = BytesIO()
+            image.convert("RGB").save(out, "JPEG")
+            st.session_state.photo = out.getvalue()
+        except Exception:
+            st.error("That image could not be read.")
+    if st.session_state.photo:
+        st.image(st.session_state.photo, width=90)
 
     missing = s.missing_fields()
     common.nav([f"Please fill in: {', '.join(missing)}"] if missing else [])
