@@ -79,6 +79,7 @@ def _footer(canvas, doc):
     canvas.setFont("Body", 8)
     canvas.setFillColor(colors.grey)
     canvas.drawString(14 * mm, 9 * mm, config.FOOTER)
+    canvas.drawString(14 * mm, 5 * mm, f"{config.SCHOOL}, {config.ADDRESS}")
     canvas.drawRightString(A4[0] - 14 * mm, 9 * mm, f"Page {doc.page}")
     canvas.restoreState()
 
@@ -89,8 +90,20 @@ def _image(data: bytes, max_w: float, max_h: float) -> Image:
     return Image(BytesIO(data), width=w * scale, height=h * scale)
 
 
-def build_pdf(p, stats, kind="individual", remarks=None, bands=None, photo=None, logo=None,
-              visible=None) -> bytes:
+def _letterhead():
+    """School logo, name and contact details at the top of every report."""
+    details = [P(config.SCHOOL, TITLE), P(config.ADDRESS, CELL),
+               P(f"Website: {config.WEBSITE}  |  Email: {config.EMAIL}", CELL),
+               P(f"Contact: {config.PHONE}", CELL)]
+    logo = _image(config.LOGO.read_bytes(), 24 * mm, 24 * mm) if config.LOGO.is_file() else ""
+    side = 27 * mm  # equal columns on both sides keep the text centred
+    table = Table([[logo, details, ""]], colWidths=[side, WIDTH - 2 * side, side])
+    table.setStyle(TableStyle([("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
+                               ("LINEBELOW", (0, 0), (-1, 0), 1.2, ACCENT)]))
+    return table
+
+
+def build_pdf(p, stats, kind="individual", remarks=None, bands=None, photo=None, visible=None) -> bytes:
     """`remarks` must be the teacher-approved dict, or None to leave remarks out."""
     buffer = BytesIO()
     doc = SimpleDocTemplate(buffer, pagesize=A4, leftMargin=14 * mm, rightMargin=14 * mm,
@@ -98,12 +111,7 @@ def build_pdf(p, stats, kind="individual", remarks=None, bands=None, photo=None,
                             title=f"{KINDS[kind]} - {p.student.name}", author=config.APP)
     st = p.student
     story = []
-    if logo:
-        story.append(_image(logo, 24 * mm, 20 * mm))
-    school = st.school.strip() or config.SCHOOL
-    if school.upper() == config.SCHOOL:
-        school = f"{config.SCHOOL}, {config.LOCATION.upper()}"
-    story += [P(school, TITLE), P(KINDS[kind], SUB), Spacer(1, 8)]
+    story += [_letterhead(), P(KINDS[kind], SUB), Spacer(1, 6)]
 
     identity = [[P("Student", CELL_B), P(st.name, CELL), P("Roll No.", CELL_B), P(st.roll, CELL)],
                 [P("Class / Section", CELL_B), P(f"{st.class_name} / {st.section}", CELL),
