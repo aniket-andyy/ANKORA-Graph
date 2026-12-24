@@ -1,0 +1,24 @@
+{
+"student":{"name":"Sample Student","roll":"101","class_name":"10","section":"A","session":"2026-27","school":"S.N. CBSE SCHOOL"},
+"exams":[
+{"id":"87bd6a53","name":"First Term","date":"2026-07-20"},
+{"id":"66efd9ee","name":"Mid Term","date":"2026-09-15"},
+{"id":"fedcfd92","name":"Second Term","date":"2026-12-10"},
+{"id":"cdb29076","name":"Final Examination","date":"2027-02-20"}
+],
+"subjects":[
+{"id":"1f0aac85","name":"English"},
+{"id":"4c5a0670","name":"Hindi"},
+{"id":"29658636","name":"Mathematics"},
+{"id":"024849bb","name":"Science"},
+{"id":"ba30a3e5","name":"Social Science"},
+{"id":"07919f54","name":"Computer"},
+{"id":"ac41c6a6","name":"Sanskrit"}
+],
+"marks":{
+"87bd6a53":{"1f0aac85":{"max":100,"value":"62"},"4c5a0670":{"max":100,"value":"70"},"29658636":{"max":100,"value":"55"},"024849bb":{"max":100,"value":"66"},"ba30a3e5":{"max":100,"value":"78"},"07919f54":{"max":100,"value":"88"},"ac41c6a6":{"max":100,"value":"72"}},
+"66efd9ee":{"1f0aac85":{"max":100,"value":"68"},"4c5a0670":{"max":100,"value":"72"},"29658636":{"max":100,"value":"49"},"024849bb":{"max":100,"value":"70"},"ba30a3e5":{"max":100,"value":"74"},"07919f54":{"max":100,"value":"91"},"ac41c6a6":{"max":100,"value":"AB"}},
+"fedcfd92":{"1f0aac85":{"max":100,"value":"74"},"4c5a0670":{"max":100,"value":"71"},"29658636":{"max":100,"value":"63"},"024849bb":{"max":100,"value":"73"},"ba30a3e5":{"max":100,"value":"69"},"07919f54":{"max":100,"value":"90"},"ac41c6a6":{"max":100,"value":"76"}},
+"cdb29076":{"1f0aac85":{"max":100,"value":"79"},"4c5a0670":{"max":100,"value":"74"},"29658636":{"max":100,"value":"70"},"024849bb":{"max":100,"value":"78"},"ba30a3e5":{"max":100,"value":"67"},"07919f54":{"max":100,"value":"95"},"ac41c6a6":{"max":100,"value":"80"}}
+}
+}
